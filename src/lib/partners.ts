@@ -26,6 +26,10 @@ export type PartnerCard = Omit<PartnerInput, "included"> & {
 };
 
 export const MAX_LOGO = 2 * 1024 * 1024;
+
+// The server has no fonts, so letters inside an SVG come out blank once it
+// is turned into a PNG. Such logos are refused with a request for a PNG.
+export const svgHasText = (svg: string) => /<(text|tspan|textPath)[\s>/]/i.test(svg);
 export const LOGO_TYPES = ["image/png", "image/jpeg", "image/webp", "image/svg+xml", "image/gif"];
 
 const LIMITS: Record<keyof PartnerInput, number> = {

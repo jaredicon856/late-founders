@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { LOGO_TYPES, MAX_LOGO, cleanPartner } from "@/lib/partners";
+import { LOGO_TYPES, MAX_LOGO, cleanPartner, svgHasText } from "@/lib/partners";
 import { shrinkLogo } from "@/lib/partnerLogo";
 
 export type PartnerState = { ok?: string; error?: string; savedAt?: number };
@@ -20,7 +20,11 @@ export async function savePartner(_: PartnerState, form: FormData): Promise<Part
   if (file instanceof File && file.size > 0) {
     if (file.size > MAX_LOGO) return { error: "That logo is over 2 MB. Use a smaller image." };
     if (!LOGO_TYPES.includes(file.type)) return { error: "The logo must be a PNG, JPG, WebP, GIF or SVG." };
-    const small = await shrinkLogo(new Uint8Array(await file.arrayBuffer()));
+    const raw = new Uint8Array(await file.arrayBuffer());
+    if (file.type === "image/svg+xml" && svgHasText(new TextDecoder().decode(raw))) {
+      return { error: "That SVG has lettering the site can't draw, so the logo would show up blank. Upload it as a PNG or JPG instead." };
+    }
+    const small = await shrinkLogo(raw);
     if (!small) return { error: "That logo couldn't be read. Try a PNG or JPG." };
     logo = { logo: Uint8Array.from(small.bytes), logoType: small.mimeType };
   } else if (form.get("removeLogo") === "on") {

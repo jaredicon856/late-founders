@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SHELVES, isPaymentLink, matches } from "@/content/marketplace";
-import { cleanPartner, initials } from "@/lib/partners";
+import { cleanPartner, initials, svgHasText } from "@/lib/partners";
 import { shrinkLogo } from "@/lib/partnerLogo";
 
 describe("Marketplace partners", () => {
@@ -32,6 +32,12 @@ describe("Marketplace partners", () => {
     expect(isPaymentLink("https://example.com/buy.stripe.com/x")).toBe(false);
     expect(matches("notion notes and plans tools", "notes tools")).toBe(true);
     expect(matches("notion notes", "notes zebra")).toBe(false);
+  });
+
+  it("spots SVG logos with lettering, which would come out blank", () => {
+    expect(svgHasText('<svg><text x="1">QA</text></svg>')).toBe(true);
+    expect(svgHasText('<svg><g><tspan>A</tspan></g></svg>')).toBe(true);
+    expect(svgHasText('<svg><path d="M0 0h10v10z"/><rect width="4"/></svg>')).toBe(false);
   });
 
   it("turns an SVG logo into a small PNG and rejects junk", async () => {
