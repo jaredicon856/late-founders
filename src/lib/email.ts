@@ -3,7 +3,7 @@
 // mail.latefounders.com subdomain. Without a key, nothing is sent and callers
 // get { sent: false } so the app keeps working.
 
-const FROM = process.env.EMAIL_FROM || "Late Founders Portal <portal@mail.latefounders.com>";
+const FROM = process.env.EMAIL_FROM || "The Late Founders Entrepreneurial Academy <portal@mail.latefounders.com>";
 
 export function emailConfigured(): boolean {
   return !!process.env.RESEND_API_KEY;
@@ -63,13 +63,13 @@ export function layout(heading: string, paragraphs: string[], button?: { label: 
   return `<!doctype html><html><body style="margin:0;background:#ffffff;font-family:Montserrat,Arial,sans-serif;color:#0b0b0d">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff">
-<tr><td style="padding:8px 28px 14px;color:#0b0b0d;font-weight:800;letter-spacing:2px;font-size:13px;border-bottom:3px solid #73fed2">LATE FOUNDERS PORTAL</td></tr>
+<tr><td style="padding:8px 28px 14px;color:#0b0b0d;font-weight:800;letter-spacing:2px;font-size:13px;border-bottom:3px solid #73fed2">THE LATE FOUNDERS ENTREPRENEURIAL ACADEMY</td></tr>
 <tr><td style="padding:28px">
 <h1 style="font-size:22px;margin:0 0 16px">${esc(heading)}</h1>
 ${paragraphs.map((p) => `<p style="font-size:15px;line-height:1.6;margin:0 0 14px">${esc(p)}</p>`).join("")}
 ${button ? `<p style="margin:24px 0"><a href="${esc(button.url)}" style="background:#73fed2;color:#0b0b0d;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:8px;display:inline-block">${esc(button.label)}</a></p><p style="font-size:12px;color:#5c6169;margin:0">Or paste this into your browser: ${esc(button.url)}</p>` : ""}
 </td></tr>
-<tr><td style="padding:16px 28px 24px;font-size:12px;color:#5c6169">${esc(footer ?? "You're getting this because you have a Late Founders Portal account.")}${unsubscribe ? ` <a href="${esc(unsubscribe)}" style="color:#5c6169">Unsubscribe</a>` : ""}</td></tr>
+<tr><td style="padding:16px 28px 24px;font-size:12px;color:#5c6169">${esc(footer ?? "You're getting this because you have a Late Founders Entrepreneurial Academy account.")}${unsubscribe ? ` <a href="${esc(unsubscribe)}" style="color:#5c6169">Unsubscribe</a>` : ""}</td></tr>
 </table></td></tr></table></body></html>`;
 }
 

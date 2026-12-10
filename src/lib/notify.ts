@@ -43,11 +43,11 @@ type Person = { id: string; email: string; name: string };
 
 function message(p: Person, subject: string, heading: string, paras: string[], button?: { label: string; url: string }) {
   const unsub = unsubscribeUrl(p.id);
-  const footer = "You're getting this because you have a Late Founders Portal account. Unsubscribe from Portal updates:";
+  const footer = "You're getting this because you have a Late Founders Entrepreneurial Academy account. Unsubscribe from Academy updates:";
   return {
     to: p.email,
     subject,
-    text: `${plain(heading, paras, button)}\n\n---\nUnsubscribe from Portal updates: ${unsub}`,
+    text: `${plain(heading, paras, button)}\n\n---\nUnsubscribe from Academy updates: ${unsub}`,
     html: layout(heading, paras, button, footer, unsub),
     headers: { "List-Unsubscribe": `<${oneClickUrl(p.id)}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
   };
@@ -68,7 +68,7 @@ export async function emailAnnouncement(n: { title: string; body: string; link: 
   const people = await recipients();
   const url = n.link ? (n.link.startsWith("/") ? base() + n.link : n.link) : `${base()}/notifications`;
   const paras = n.body ? n.body.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean) : [];
-  const sent = await sendBatch(people.map((p) => message(p, n.title, n.title, paras, { label: n.link ? "Open it" : "See it in the Portal", url })));
+  const sent = await sendBatch(people.map((p) => message(p, n.title, n.title, paras, { label: n.link ? "Open it" : "See it in the Academy", url })));
   return sent;
 }
 
@@ -95,10 +95,10 @@ export async function sendNudges(now = new Date()): Promise<number> {
     const next = nextAsset(profile, statuses);
     const paras = next
       ? [
-          "It's been a couple of weeks since you were last in the Portal. Everything you saved is where you left it.",
+          "It's been a couple of weeks since you were last in the Academy. Everything you saved is where you left it.",
           `Your next step on your route is the ${next.title}. Twenty minutes on it this week keeps the momentum going.`,
         ]
-      : ["It's been a couple of weeks since you were last in the Portal. You've finished every tool on your route, so this is a good time to revisit your numbers and update anything that changed."];
+      : ["It's been a couple of weeks since you were last in the Academy. You've finished every tool on your route, so this is a good time to revisit your numbers and update anything that changed."];
     messages.push(
       message(u, next ? `Next up: ${next.title}` : "Time to revisit your numbers", `Pick up where you left off, ${u.name}`, paras, {
         label: next ? `Open the ${next.title}` : "Open my dashboard",
@@ -119,7 +119,7 @@ export async function alertNewMember(m: { name: string; lastName: string; email:
   const who = [m.name, m.lastName].filter(Boolean).join(" ");
   await sendBatch(
     admins.map((a) =>
-      message(a, `New member: ${who}`, `${who} just joined the Portal`, [`Email: ${m.email}`, "They start with the Founder Diagnostic. You'll see their progress on the Members page."], {
+      message(a, `New member: ${who}`, `${who} just joined the Academy`, [`Email: ${m.email}`, "They start with the Founder Diagnostic. You'll see their progress on the Members page."], {
         label: "Open Members",
         url: `${base()}/admin/members`,
       }),
@@ -139,10 +139,10 @@ export async function sendWeeklySummary(now = new Date()): Promise<number> {
   const quiet = rows.filter((r) => r.founderType && (!r.lastSeenAt || r.lastSeenAt.getTime() < now.getTime() - 14 * DAY));
   const list = (xs: typeof rows) => (xs.length ? xs.slice(0, 10).map((r) => r.name || r.email).join(", ") + (xs.length > 10 ? ` and ${xs.length - 10} more` : "") : "none");
   const paras = [
-    `${rows.length} members in total. ${active.length} used the Portal this week.`,
+    `${rows.length} members in total. ${active.length} used the Academy this week.`,
     `New this week (${joined.length}): ${list(joined)}.`,
     `Joined but haven't done the Diagnostic (${stuck.length}): ${list(stuck)}.`,
     `Gone quiet for 14+ days (${quiet.length}): ${list(quiet)}. They get an automatic reminder.`,
   ];
-  return sendBatch(admins.map((a) => message(a, "Late Founders Portal: your week", "Your week in the Portal", paras, { label: "Open the admin overview", url: `${base()}/admin` })));
+  return sendBatch(admins.map((a) => message(a, "The Late Founders Entrepreneurial Academy: your week", "Your week in the Academy", paras, { label: "Open the admin overview", url: `${base()}/admin` })));
 }

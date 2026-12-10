@@ -66,7 +66,7 @@ export const COURSES: CourseDef[] = [
     title: "Your Tech Stack in a Weekend",
     pillar: "Pillar 2 · Authority & Leverage",
     assets: ["weekend-tracker", "launch-checklist"],
-    note: "Your CRM, website, pipeline and email sequences live in your Late Founders GHL workspace. The Portal tracks your progress and holds the launch checklist.",
+    note: "Your CRM, website, pipeline and email sequences live in your Late Founders GHL workspace. The Academy tracks your progress and holds the launch checklist.",
     link: { label: "Open your GHL workspace", envKey: "GHL_LOGIN_URL", fallback: "https://app.gohighlevel.com/" },
   },
   {

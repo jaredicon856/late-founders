@@ -28,7 +28,8 @@
     "next": "^15.5.4",
     "pdf-lib": "^1.17.1",
     "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "react-dom": "^19.1.1",
+    "sharp": "^0.35.5"
   },
   "devDependencies": {
     "@expo-google-fonts/montserrat": "^0.4.1",

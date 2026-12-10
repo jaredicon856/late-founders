@@ -8,6 +8,7 @@ const MEMBER = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/courses", label: "Courses" },
   { href: "/resources", label: "Resources" },
+  { href: "/marketplace", label: "Marketplace" },
   { href: "/files", label: "My Files" },
 ];
 
@@ -18,6 +19,7 @@ const ADMIN = [
   { href: "/admin/members", label: "Members" },
   { href: "/admin/courses", label: "Courses" },
   { href: "/admin/files", label: "Files" },
+  { href: "/admin/marketplace", label: "Marketplace" },
   { href: "/admin/announcements", label: "Announcements" },
   { href: "/admin/team", label: "Team" },
 ];

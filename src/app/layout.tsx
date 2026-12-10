@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Late Founders Portal",
+  title: "The Late Founders Entrepreneurial Academy",
   description: "Every worksheet and AI tool for the course you are on.",
 };
 

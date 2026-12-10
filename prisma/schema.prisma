@@ -195,3 +195,24 @@ model Notice {
 
   @@index([createdAt])
 }
+
+// Partner offers on the Marketplace, added by the team from Admin > Marketplace.
+// The button goes through /api/marketplace/partner/[id], which counts the click.
+model MarketplacePartner {
+  id        String   @id @default(cuid())
+  title     String
+  category  String // a SHELVES key in content/marketplace.ts
+  blurb     String
+  badge     String   @default("")
+  price     String   @default("") // e.g. "$59", or empty for no price line
+  priceNote String   @default("") // e.g. "per month"
+  included  String   @default("") // "What's included", one line each
+  ctaLabel  String   @default("Learn more")
+  link      String
+  logo      Bytes?
+  logoType  String   @default("")
+  published Boolean  @default(true)
+  clicks    Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
