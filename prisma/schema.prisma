@@ -209,6 +209,7 @@ model MarketplacePartner {
   included  String   @default("") // "What's included", one line each
   ctaLabel  String   @default("Learn more")
   link      String
+  code      String   @default("") // discount code members type at checkout
   logo      Bytes?
   logoType  String   @default("")
   published Boolean  @default(true)

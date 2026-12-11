@@ -74,5 +74,5 @@ export default function MarketplaceBrowser({ partners, isAdmin }: { partners: Pa
 
 function partnerText(p: PartnerCard) {
   const shelf = SHELVES.find((s) => s.key === p.category)?.label ?? "";
-  return [p.title, p.blurb, p.badge, p.price, p.priceNote, shelf, ...p.included].filter(Boolean).join(" ").toLowerCase();
+  return [p.title, p.blurb, p.badge, p.price, p.priceNote, p.code, shelf, ...p.included].filter(Boolean).join(" ").toLowerCase();
 }

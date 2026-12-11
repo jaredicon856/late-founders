@@ -1,9 +1,16 @@
+"use client";
+
+import { useState } from "react";
 import { initials, type PartnerCard } from "@/lib/partners";
 
 // One partner card on the Marketplace: logo (or initials), name, badge,
 // description, what's included, price and the partner's button. The admin
 // form shows the same card as a live preview.
 export default function PartnerItem({ p, isAdmin, logoSrc, preview }: { p: PartnerCard; isAdmin: boolean; logoSrc?: string; preview?: boolean }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(p.code); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {}
+  };
   return (
     <article className="card mk-item" id={`partner-${p.id}`} style={p.published ? undefined : { opacity: 0.6 }}>
       <div className="mk-item-head">
@@ -24,6 +31,13 @@ export default function PartnerItem({ p, isAdmin, logoSrc, preview }: { p: Partn
           <summary>What&apos;s included</summary>
           <ul>{p.included.map((x) => <li key={x}>{x}</li>)}</ul>
         </details>
+      )}
+      {p.code && (
+        <div className="mk-code">
+          <span className="small muted">Code at checkout</span>
+          <strong>{p.code}</strong>
+          <button type="button" className="btn-ghost" onClick={copy} disabled={preview}>{copied ? "Copied" : "Copy"}</button>
+        </div>
       )}
       <div className="mk-foot">
         <div className="mk-price">

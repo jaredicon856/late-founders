@@ -9,7 +9,7 @@ export async function partnerCards(opts: { admin: boolean }): Promise<PartnerCar
   const rows = await db.marketplacePartner.findMany({
     where: opts.admin ? {} : { published: true },
     orderBy: { createdAt: "asc" },
-    select: { id: true, title: true, category: true, blurb: true, badge: true, price: true, priceNote: true, included: true, ctaLabel: true, link: true, logoType: true, published: true, clicks: true, updatedAt: true },
+    select: { id: true, title: true, category: true, blurb: true, badge: true, price: true, priceNote: true, included: true, ctaLabel: true, link: true, code: true, logoType: true, published: true, clicks: true, updatedAt: true },
   });
   return rows.map(({ included, logoType, updatedAt, ...p }) => ({
     ...p,

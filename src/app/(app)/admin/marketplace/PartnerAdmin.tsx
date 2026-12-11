@@ -6,8 +6,8 @@ import type { PartnerCard } from "@/lib/partners";
 import PartnerItem from "@/components/PartnerItem";
 import { deletePartner, savePartner, togglePartner, type PartnerState } from "./actions";
 
-type Fields = { title: string; category: string; blurb: string; badge: string; price: string; priceNote: string; included: string; ctaLabel: string; link: string };
-const EMPTY: Fields = { title: "", category: "tools", blurb: "", badge: "", price: "", priceNote: "", included: "", ctaLabel: "Learn more", link: "" };
+type Fields = { title: string; category: string; blurb: string; badge: string; price: string; priceNote: string; included: string; ctaLabel: string; link: string; code: string };
+const EMPTY: Fields = { title: "", category: "tools", blurb: "", badge: "", price: "", priceNote: "", included: "", ctaLabel: "Learn more", link: "", code: "" };
 
 // Admin > Marketplace: add a partner, or edit, hide and delete the ones
 // already there. The card on the right is exactly what members see.
@@ -48,7 +48,7 @@ export default function PartnerAdmin({ partners }: { partners: PartnerCard[] }) 
 
   function startEdit(p: PartnerCard) {
     setEditing(p);
-    setF({ title: p.title, category: p.category, blurb: p.blurb, badge: p.badge, price: p.price, priceNote: p.priceNote, included: p.included.join("\n"), ctaLabel: p.ctaLabel, link: p.link });
+    setF({ title: p.title, category: p.category, blurb: p.blurb, badge: p.badge, price: p.price, priceNote: p.priceNote, included: p.included.join("\n"), ctaLabel: p.ctaLabel, link: p.link, code: p.code });
     setLogoUrl(null);
     setRemoveLogo(false);
     setFormKey((k) => k + 1);
@@ -77,7 +77,7 @@ export default function PartnerAdmin({ partners }: { partners: PartnerCard[] }) 
       <div className="grid grid-2" style={{ alignItems: "start" }}>
         <form key={formKey} action={action} className="card" style={{ margin: 0 }}>
           {editing && <input type="hidden" name="id" value={editing.id} />}
-          <div className="grid grid-2" style={{ gap: 12 }}>
+          <div className="grid grid-2">
             <div className="field"><label htmlFor="p-title">Name</label><input className="input" id="p-title" name="title" required maxLength={80} value={f.title} onChange={set("title")} placeholder="Notion" /></div>
             <div className="field">
               <label htmlFor="p-cat">Shelf</label>
@@ -88,23 +88,24 @@ export default function PartnerAdmin({ partners }: { partners: PartnerCard[] }) 
           </div>
           <div className="field"><label htmlFor="p-blurb">Description</label><textarea className="textarea" id="p-blurb" name="blurb" required maxLength={600} value={f.blurb} onChange={set("blurb")} placeholder="The workspace we use for notes, plans and SOPs." /></div>
           <div className="field"><label htmlFor="p-badge">Badge (optional)</label><input className="input" id="p-badge" name="badge" maxLength={60} value={f.badge} onChange={set("badge")} placeholder="Members get 20% off" /></div>
-          <div className="grid grid-2" style={{ gap: 12 }}>
+          <div className="grid grid-2">
             <div className="field"><label htmlFor="p-price">Price (optional)</label><input className="input" id="p-price" name="price" maxLength={30} value={f.price} onChange={set("price")} placeholder="$59" /></div>
             <div className="field"><label htmlFor="p-note">Under the price (optional)</label><input className="input" id="p-note" name="priceNote" maxLength={40} value={f.priceNote} onChange={set("priceNote")} placeholder="per month" /></div>
           </div>
           <div className="field"><label htmlFor="p-inc">What&apos;s included (optional, one per line)</label><textarea className="textarea" id="p-inc" name="included" maxLength={1500} value={f.included} onChange={set("included")} placeholder={"Six months of the Plus plan free\nTemplates for SOPs and planning"} /></div>
-          <div className="grid grid-2" style={{ gap: 12 }}>
+          <div className="grid grid-2">
             <div className="field"><label htmlFor="p-cta">Button text</label><input className="input" id="p-cta" name="ctaLabel" maxLength={30} value={f.ctaLabel} onChange={set("ctaLabel")} placeholder="Learn more" /></div>
             <div className="field">
               <label htmlFor="p-link">Button link</label>
               <input className="input" id="p-link" name="link" type="url" required value={f.link} onChange={set("link")} placeholder="https://… affiliate link or Stripe link" />
             </div>
           </div>
-          <p className="small muted" style={{ margin: "-6px 0 12px" }}>
+          <p className="small muted" style={{ margin: "-10px 0 18px" }}>
             {stripe
               ? "Stripe link: the member's email is filled in at checkout, and the sale carries their account id."
               : "Paste the partner's affiliate link, or a Stripe Payment Link for something you sell yourself."}
           </p>
+          <div className="field"><label htmlFor="p-code">Discount code (optional)</label><input className="input" id="p-code" name="code" maxLength={40} value={f.code} onChange={set("code")} placeholder="LATEFOUNDERS" /><span className="hint">Members see it on the card with a Copy button.</span></div>
           <div className="field">
             <label htmlFor="p-logo">Logo (optional)</label>
             <input

@@ -23,6 +23,8 @@ describe("Marketplace partners", () => {
     expect(cleanPartner({ ...ok, link: "http://notion.so" }).error).toMatch(/https/);
     expect(cleanPartner({ ...ok, link: "javascript:alert(1)" }).error).toMatch(/https/);
     expect(cleanPartner({ ...ok, blurb: "x".repeat(601) }).error).toMatch(/too long/);
+    expect(cleanPartner({ ...ok, code: "x".repeat(41) }).error).toMatch(/discount code is too long/);
+    expect(cleanPartner({ ...ok, code: " LATEFOUNDERS " }).data?.code).toBe("LATEFOUNDERS");
   });
 
   it("makes initials, spots Stripe links and matches every search word", () => {

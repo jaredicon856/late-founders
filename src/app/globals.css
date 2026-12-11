@@ -380,6 +380,11 @@ a.notice:hover { border-color: rgba(109,254,215,.5); }
 .mk-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .mk-price { font-size: 22px; font-weight: 800; }
 .mk-price span { font-size: 13px; font-weight: 600; color: var(--muted); }
+.partner-admin form .field { margin-bottom: 18px; }
+.partner-admin form .grid { gap: 0 16px; }
+.mk-code { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border: 1px dashed rgba(109,254,215,.5); background: rgba(109,254,215,.05); border-radius: 10px; padding: 8px 12px; margin: 0 0 12px; }
+.mk-code strong { font-size: 16px; letter-spacing: .08em; color: var(--mint); flex: 1; }
+.mk-code .btn-ghost { padding: 6px 12px; }
 .partner-admin .partner-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .ok { color: var(--mint); font-size: 14px; }
 @media (max-width: 760px) { .mk-grid { grid-template-columns: minmax(0, 1fr); } .mk-search { flex: 1 1 100%; } }

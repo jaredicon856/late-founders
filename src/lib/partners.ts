@@ -13,6 +13,7 @@ export type PartnerInput = {
   included: string;
   ctaLabel: string;
   link: string;
+  code: string;
 };
 
 // What the Marketplace page shows for a partner (no logo bytes).
@@ -33,7 +34,7 @@ export const svgHasText = (svg: string) => /<(text|tspan|textPath)[\s>/]/i.test(
 export const LOGO_TYPES = ["image/png", "image/jpeg", "image/webp", "image/svg+xml", "image/gif"];
 
 const LIMITS: Record<keyof PartnerInput, number> = {
-  title: 80, category: 20, blurb: 600, badge: 60, price: 30, priceNote: 40, included: 1500, ctaLabel: 30, link: 1000,
+  title: 80, category: 20, blurb: 600, badge: 60, price: 30, priceNote: 40, included: 1500, ctaLabel: 30, link: 1000, code: 40,
 };
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -55,7 +56,7 @@ export function cleanPartner(raw: Record<string, unknown>): { data?: PartnerInpu
 
 const LABEL: Record<keyof PartnerInput, string> = {
   title: "The name", category: "The shelf", blurb: "The description", badge: "The badge", price: "The price",
-  priceNote: "The price note", included: "What's included", ctaLabel: "The button text", link: "The link",
+  priceNote: "The price note", included: "What's included", ctaLabel: "The button text", link: "The link", code: "The discount code",
 };
 
 // Up to two letters for the default logo: "Acme Speakers" → "AS".
